@@ -4,8 +4,9 @@ Minimal reproduction for a Devvit Web issue: **Reddit's login/signup modal is
 rendered behind the app while the web view is in expanded mode**, so
 `showLoginPrompt()` appears to do nothing.
 
-This repo exists to accompany a bug report on
-[`reddit/devvit`](https://github.com/reddit/devvit/issues). It is not a real app.
+This repo accompanies the bug report
+[reddit/devvit#304](https://github.com/reddit/devvit/issues/304). It is not a
+real app.
 
 ## Summary
 
