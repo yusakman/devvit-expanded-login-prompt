@@ -1,0 +1,31 @@
+{
+  "private": true,
+  "name": "devvit-expanded-login-prompt",
+  "version": "0.0.0",
+  "license": "BSD-3-Clause",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "deploy": "npm run build && devvit upload",
+    "launch": "npm run deploy && devvit publish",
+    "login": "devvit login",
+    "playtest": "devvit playtest",
+    "test:types": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.server.json --noEmit"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "@devvit/start": "0.15.4",
+    "@devvit/web": "0.15.4",
+    "@hono/node-server": "2.1.6",
+    "hono": "4.13.17"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "devvit": "0.15.4",
+    "typescript": "6.0.3",
+    "vite": "8.3.7"
+  }
+}

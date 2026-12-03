@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, width=device-width, height=device-height, user-scalable=0"
+    />
+    <title>Expanded login prompt repro — expanded</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #1b1436;
+        color: #f2ecff;
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      .card {
+        max-width: 560px;
+        padding: 28px;
+        text-align: center;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 24px;
+      }
+      p {
+        margin: 0 0 20px;
+        color: #b9aee0;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      ol {
+        text-align: left;
+        color: #b9aee0;
+        font-size: 13px;
+        line-height: 1.7;
+        margin: 0 0 20px;
+        padding-left: 20px;
+      }
+      .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+      }
+      button {
+        padding: 12px 18px;
+        border: 1px solid #4b3d80;
+        border-radius: 10px;
+        background: #7c5cff;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button.secondary {
+        background: transparent;
+        color: #d8cdff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>You are logged out, in expanded mode</h1>
+      <p>
+        Both buttons ask Reddit to open its login/signup modal. On desktop web
+        the modal is rendered in the host page, behind this expanded web view.
+      </p>
+      <ol>
+        <li>Tap <b>showLoginPrompt() (expanded)</b>.</li>
+        <li>
+          Expected: the Reddit Sign Up / Log In modal appears on top of the
+          game.
+        </li>
+        <li>
+          Actual: the modal is drawn behind the expanded web view, so it is
+          invisible (looks like nothing happened). Reddit's own header
+          <b>Join</b> button behaves the same way here.
+        </li>
+      </ol>
+      <div class="buttons">
+        <button id="prompt-button" type="button">
+          showLoginPrompt() (expanded)
+        </button>
+        <button id="exit-then-prompt-button" class="secondary" type="button">
+          exitExpandedMode() then showLoginPrompt()
+        </button>
+      </div>
+    </div>
+    <script type="module" src="game.ts" defer></script>
+  </body>
+</html>
